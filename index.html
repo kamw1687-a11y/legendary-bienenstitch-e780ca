@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#253c35">
+<title>Mi Tiendita</title>
+<style>
+:root{--green:#253c35;--green2:#315447;--cream:#f7f7f2;--line:#e4e7e1;--muted:#68736c;--white:#fff;--red:#a83e3e}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:#202923;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--green);color:white;padding:22px 18px 18px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:25px}header p{margin:5px 0 0;color:#d6e3dc;font-size:13px}
+main{max-width:760px;margin:auto;padding:16px 14px 100px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.stat{background:#ffffff1c;border:1px solid #ffffff25;border-radius:13px;padding:11px}.stat small{display:block;color:#d6e3dc}.stat strong{font-size:21px;display:block;margin-top:4px}
+nav{position:sticky;top:0;z-index:5;background:var(--cream);display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 0}
+nav button{border:0;border-radius:10px;background:#e9ede8;color:var(--green);padding:11px 4px;font-size:12px;font-weight:650}nav button.active{background:var(--green);color:white}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #17291b08}
+h2{font-size:18px;margin:3px 0 13px}.muted{color:var(--muted);font-size:13px}
+input,select{width:100%;padding:12px;border:1px solid #d9dfd9;border-radius:10px;background:white;font-size:16px;color:#202923;margin:5px 0 12px}
+label{font-size:13px;font-weight:650;color:#39463e}
+button.primary{background:var(--green);color:white;border:0;border-radius:11px;padding:13px 15px;font-size:15px;font-weight:700;width:100%}
+button.secondary{background:#edf1ed;color:var(--green);border:0;border-radius:9px;padding:9px 11px;font-weight:650}
+button.danger{background:#fff0ef;color:var(--red);border:0;border-radius:9px;padding:9px 11px;font-weight:650}
+.item{border-bottom:1px solid var(--line);padding:12px 0}.item:last-child{border:0}.itemtop{display:flex;justify-content:space-between;gap:12px;align-items:start}.item strong{font-size:15px}.price{font-weight:750;color:var(--green);white-space:nowrap}.actions{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pill{display:inline-block;background:#edf2ed;color:#43564a;padding:4px 8px;border-radius:20px;font-size:11px;margin-top:5px}
+.empty{text-align:center;padding:25px 10px;color:var(--muted);font-size:14px}.hidden{display:none!important}
+.notice{padding:11px;border-radius:10px;background:#edf4ed;color:#315447;font-size:13px;margin:10px 0}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🛒 Mi Tiendita</h1><p>Tu tienda organizada, desde tu celular</p>
+  <div class="stats">
+    <div class="stat"><small>Ventas de hoy</small><strong id="todaySales">S/ 0.00</strong></div>
+    <div class="stat"><small>Ganancia estimada de hoy</small><strong id="todayProfit">S/ 0.00</strong></div>
+  </div>
+</header>
+<main>
+<nav>
+<button class="active" data-tab="products">Productos</button>
+<button data-tab="add">＋ Agregar</button>
+<button data-tab="sell">Vender</button>
+<button data-tab="history">Ventas</button>
+</nav>
+<section id="products" class="tab">
+ <div class="panel"><h2>Buscar productos</h2><input id="search" placeholder="Escribe arroz, aceite, cerveza..."><div id="productList"></div></div>
+</section>
+<section id="add" class="tab hidden">
+ <div class="panel"><h2 id="formTitle">Agregar producto</h2>
+ <form id="productForm">
+  <input id="editId" type="hidden">
+  <label>Nombre del producto</label><input id="pname" required placeholder="Ej. Arroz 1 kg">
+  <label>Categoría</label><select id="pcat"><option>Abarrotes</option><option>Bebidas y gaseosas</option><option>Cervezas y licores</option><option>Golosinas y snacks</option><option>Lácteos</option><option>Limpieza</option><option>Higiene personal</option><option>Otros</option></select>
+  <div class="grid2"><div><label>Precio de compra (S/)</label><input id="pcost" type="number" min="0" step="0.01" required placeholder="0.00"></div><div><label>Precio de venta (S/)</label><input id="pprice" type="number" min="0" step="0.01" required placeholder="0.00"></div></div>
+  <label>Cantidad disponible</label><input id="pstock" type="number" min="0" step="1" required placeholder="Ej. 12">
+  <button class="primary" type="submit">Guardar producto</button><button type="button" class="secondary hidden" id="cancelEdit" style="width:100%;margin-top:8px">Cancelar edición</button>
+ </form>
+ </div>
+</section>
+<section id="sell" class="tab hidden">
+ <div class="panel"><h2>Registrar una venta</h2>
+ <label>Producto</label><select id="saleProduct"></select>
+ <label>Cantidad vendida</label><input id="saleQty" type="number" min="1" step="1" value="1">
+ <div class="notice" id="saleInfo">Selecciona un producto para ver su precio y stock.</div>
+ <button class="primary" id="recordSale">Registrar venta</button>
+ </div>
+</section>
+<section id="history" class="tab hidden">
+ <div class="panel"><h2>Ventas registradas</h2><div class="muted" id="historySummary">Aquí aparecerán tus ventas.</div><div id="salesList"></div></div>
+</section>
+<footer>Los datos se guardan en este navegador y dispositivo. Exporta una copia de seguridad periódicamente.</footer>
+</main>
+<script>
+const KEY='miTienditaDataV1';
+let db={products:[],sales:[]};
+try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&Array.isArray(saved.products)&&Array.isArray(saved.sales))db=saved}catch(e){}
+const $=id=>document.getElementById(id), money=n=>'S/ '+Number(n||0).toFixed(2);
+const today=()=>new Date().toLocaleDateString('en-CA');
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const q=$('search').value.toLowerCase();
+ const shown=db.products.filter(p=>p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q));
+ $('productList').innerHTML=shown.length?shown.map(p=>`<div class="item"><div class="itemtop"><div><strong>${esc(p.name)}</strong><br><span class="pill">${esc(p.cat)}</span><div class="muted">Compra: ${money(p.cost)} · Ganancia/unidad: ${money(p.price-p.cost)}</div><div class="muted">Stock: ${p.stock}</div></div><div class="price">${money(p.price)}</div></div><div class="actions"><button class="secondary" onclick="editProduct('${p.id}')">Editar</button><button class="danger" onclick="deleteProduct('${p.id}')">Eliminar</button></div></div>`).join(''):'<div class="empty">No hay productos que coincidan. Agrega uno para comenzar.</div>';
+ $('saleProduct').innerHTML=db.products.length?db.products.map(p=>`<option value="${p.id}">${esc(p.name)} · Stock: ${p.stock}</option>`).join(''):'<option value="">Primero agrega productos</option>';
+ const t=db.sales.filter(s=>s.date===today()),sum=t.reduce((a,s)=>a+s.total,0),prof=t.reduce((a,s)=>a+s.profit,0);
+ $('todaySales').textContent=money(sum);$('todayProfit').textContent=money(prof);
+ $('historySummary').textContent=`${db.sales.length} ventas registradas · Total histórico: ${money(db.sales.reduce((a,s)=>a+s.total,0))}`;
+ $('salesList').innerHTML=db.sales.length?[...db.sales].reverse().map(s=>`<div class="item itemtop"><div><strong>${esc(s.name)}</strong><div class="muted">${s.date} · ${s.qty} unidad(es)</div><div class="muted">Ganancia estimada: ${money(s.profit)}</div></div><div class="price">${money(s.total)}</div></div>`).join(''):'<div class="empty">Aún no registraste ventas.</div>';
+ updateSaleInfo();
+}
+function editProduct(id){const p=db.products.find(x=>x.id===id);if(!p)return;$('editId').value=p.id;$('pname').value=p.name;$('pcat').value=p.cat;$('pcost').value=p.cost;$('pprice').value=p.price;$('pstock').value=p.stock;$('formTitle').textContent='Editar producto';$('cancelEdit').classList.remove('hidden');showTab('add')}
+function deleteProduct(id){if(confirm('¿Eliminar este producto del inventario?')){db.products=db.products.filter(p=>p.id!==id);save()}}
+function showTab(tab){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('hidden',x.id!==tab));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+$('search').addEventListener('input',render);
+$('productForm').addEventListener('submit',e=>{e.preventDefault();const id=$('editId').value,p={id:id||String(Date.now()),name:$('pname').value.trim(),cat:$('pcat').value,cost:Number($('pcost').value),price:Number($('pprice').value),stock:Number($('pstock').value)};if(!p.name||p.cost<0||p.price<0||p.stock<0)return;if(id)db.products=db.products.map(x=>x.id===id?p:x);else db.products.push(p);$('productForm').reset();$('editId').value='';$('formTitle').textContent='Agregar producto';$('cancelEdit').classList.add('hidden');save();showTab('products')});
+$('cancelEdit').onclick=()=>{$('productForm').reset();$('editId').value='';$('formTitle').textContent='Agregar producto';$('cancelEdit').classList.add('hidden')};
+function updateSaleInfo(){const p=db.products.find(x=>x.id===$('saleProduct').value);$('saleInfo').textContent=p?`Precio: ${money(p.price)} · Disponible: ${p.stock} · Ganancia por unidad: ${money(p.price-p.cost)}`:'Primero agrega productos.'}
+$('saleProduct').addEventListener('change',updateSaleInfo);
+$('recordSale').onclick=()=>{const p=db.products.find(x=>x.id===$('saleProduct').value),qty=Number($('saleQty').value);if(!p)return alert('Primero agrega un producto.');if(!Number.isInteger(qty)||qty<1)return alert('Ingresa una cantidad válida.');if(qty>p.stock)return alert('No hay suficiente stock.');db.sales.push({id:String(Date.now()),productId:p.id,name:p.name,qty,unitPrice:p.price,total:p.price*qty,profit:(p.price-p.cost)*qty,date:today()});p.stock-=qty;$('saleQty').value=1;save();alert('¡Venta registrada!');showTab('history')};
+render();
+</script>
+</body></html>
